@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InternFinder | Smart Internship Platform</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body { background: #0f0f1a; color: #fff; overflow-x: hidden; }
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 60px;
+  background: rgba(15, 15, 26, 0.85);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.logo { font-size: 26px; font-weight: bold; letter-spacing: 1px; }
+.logo span { color: #00e5ff; }
+
+.nav-links { display: flex; list-style: none; gap: 32px; }
+.nav-links a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 15px;
+  transition: 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -6px; left: 0;
+  width: 0; height: 2px;
+  background: #00e5ff;
+  transition: 0.3s;
+}
+.nav-links a:hover { color: #00e5ff; }
+.nav-links a:hover::after { width: 100%; }
+
+/* ---------- Hero ---------- */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content { position: relative; z-index: 2; padding: 0 20px; }
+
+.hero h1 {
+  font-size: 52px;
+  margin-bottom: 20px;
+  background: linear-gradient(90deg, #00e5ff, #7c4dff, #ff4081);
+  background-size: 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradMove 4s linear infinite;
+}
+
+@keyframes gradMove {
+  0% { background-position: 0%; }
+  100% { background-position: 200%; }
+}
+
+.hero p { font-size: 18px; color: #aaa; margin-bottom: 35px; }
+
+.btn-glow {
+  display: inline-block;
+  padding: 14px 40px;
+  background: linear-gradient(90deg, #00e5ff, #7c4dff);
+  color: #fff;
+  text-decoration: none;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.5);
+  transition: 0.3s;
+}
+.btn-glow:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 0 40px rgba(124, 77, 255, 0.7);
+}
+
+/* floating blobs */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+  animation: float 10s ease-in-out infinite;
+}
+.blob1 { width: 400px; height: 400px; background: #00e5ff; top: -100px; left: -100px; }
+.blob2 { width: 350px; height: 350px; background: #7c4dff; bottom: -80px; right: -80px; animation-delay: 3s; }
+.blob3 { width: 250px; height: 250px; background: #ff4081; top: 40%; left: 60%; animation-delay: 6s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-50px) scale(1.1); }
+}
+
+/* ---------- Stats ---------- */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  padding: 60px 20px;
+}
+.stat-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 30px 50px;
+  text-align: center;
+  transition: 0.4s;
+}
+.stat-card:hover {
+  transform: translateY(-8px);
+  border-color: #00e5ff;
+  box-shadow: 0 10px 30px rgba(0, 229, 255, 0.2);
+}
+.stat-card h2 { font-size: 36px; color: #00e5ff; }
+.stat-card p { color: #999; margin-top: 6px; }
+
+/* ---------- Sections ---------- */
+.section-title {
+  text-align: center;
+  font-size: 34px;
+  margin: 70px 0 40px;
+  position: relative;
+  display: inline-block;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.section-title::after {
+  content: '';
+  display: block;
+  width: 60px; height: 4px;
+  background: linear-gradient(90deg, #00e5ff, #7c4dff);
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* ---------- Search ---------- */
+.search-section { padding: 0 60px 60px; }
+.search-bar {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+.search-bar input, .search-bar select {
+  padding: 14px 20px;
+  border-radius: 30px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+  min-width: 260px;
+  transition: 0.3s;
+}
+.search-bar select option { background: #1a1a2e; }
+.search-bar input:focus, .search-bar select:focus {
+  border-color: #00e5ff;
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+}
+
+.results { display: flex; flex-direction: column; gap: 20px; max-width: 900px; margin: 0 auto; }
+.result-card {
+  background: rgba(255,255,255,0.05);
+  border-left: 4px solid #00e5ff;
+  border-radius: 12px;
+  padding: 22px 28px;
+  animation: slideIn 0.5s ease;
+  transition: 0.3s;
+}
+.result-card:hover { transform: translateX(8px); background: rgba(255,255,255,0.09); }
+.result-card h3 { margin-bottom: 6px; color: #00e5ff; }
+.result-card .meta { color: #999; font-size: 14px; margin-bottom: 8px; }
+.result-card .badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-right: 8px;
+}
+.badge.paid { background: rgba(0, 230, 118, 0.15); color: #00e676; }
+.badge.unpaid { background: rgba(255, 82, 82, 0.15); color: #ff5252; }
+.badge.loc { background: rgba(0, 229, 255, 0.15); color: #00e5ff; }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.no-results { text-align: center; color: #888; padding: 30px; }
+
+/* ---------- Company / College cards ---------- */
+.cards-section { padding: 0 60px 60px; }
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.info-card {
+  background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 28px;
+  transition: 0.4s;
+  animation: slideIn 0.6s ease backwards;
+}
+.info-card:nth-child(2) { animation-delay: 0.1s; }
+.info-card:nth-child(3) { animation-delay: 0.2s; }
+.info-card:nth-child(4) { animation-delay: 0.3s; }
+.info-card:hover {
+  transform: translateY(-10px) rotate(-1deg);
+  border-color: #7c4dff;
+  box-shadow: 0 15px 35px rgba(124, 77, 255, 0.25);
+}
+.info-card .icon { font-size: 36px; margin-bottom: 14px; }
+.info-card h3 { margin-bottom: 8px; font-size: 19px; }
+.info-card p { color: #999; font-size: 14px; line-height: 1.6; }
+
+/* ---------- Contact ---------- */
+.contact { padding: 0 60px 80px; }
+.contact-form {
+  max-width: 550px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.contact-form input, .contact-form textarea {
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  outline: none;
+  font-size: 15px;
+  resize: vertical;
+}
+.contact-form input:focus, .contact-form textarea:focus { border-color: #00e5ff; }
+#formMsg { color: #00e676; text-align: center; min-height: 20px; }
+
+footer {
+  text-align: center;
+  padding: 26px;
+  color: #666;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+@media (max-width: 768px) {
+  .navbar { padding: 15px 20px; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 13px; }
+  .hero h1 { font-size: 32px; }
+  .search-section, .cards-section, .contact { padding-left: 20px; padding-right: 20px; }
+}
+
+</style>
+<base target="_blank">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">Intern<span>Finder</span></div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#search">Find Internships</a></li>
+    <li><a href="#companies">Companies</a></li>
+    <li><a href="#colleges">Colleges</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="home">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+  <div class="hero-content">
+    <h1 class="typing">Find Your Dream Internship</h1>
+    <p>Smart platform to discover internships in top companies and colleges — in your locality and across states.</p>
+    <a href="#search" class="btn-glow">Start Searching</a>
+  </div>
+</header>
+
+<section class="stats">
+  <div class="stat-card"><h2 class="counter" data-target="500">0</h2><p>Companies</p></div>
+  <div class="stat-card"><h2 class="counter" data-target="300">0</h2><p>Colleges</p></div>
+  <div class="stat-card"><h2 class="counter" data-target="5000">0</h2><p>Internships</p></div>
+  <div class="stat-card"><h2 class="counter" data-target="28">0</h2><p>States Covered</p></div>
+</section>
+
+<section class="search-section" id="search">
+  <h2 class="section-title">Search Internships</h2>
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search by skill, role or company...">
+    <select id="locationFilter">
+      <option value="all">All Locations</option>
+      <option value="local">Local (Tamil Nadu)</option>
+      <option value="other">Other States</option>
+    </select>
+    <select id="typeFilter">
+      <option value="all">All Types</option>
+      <option value="Paid">Paid</option>
+      <option value="Unpaid">Unpaid</option>
+    </select>
+  </div>
+  <div class="results" id="results"></div>
+</section>
+
+<section class="cards-section" id="companies">
+  <h2 class="section-title">Top Companies</h2>
+  <div class="card-grid" id="companyGrid"></div>
+</section>
+
+<section class="cards-section" id="colleges">
+  <h2 class="section-title">Partner Colleges</h2>
+  <div class="card-grid" id="collegeGrid"></div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="section-title">Get In Touch</h2>
+  <form class="contact-form" onsubmit="event.preventDefault(); showMsg();">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea placeholder="Your Message" required></textarea>
+    <button type="submit" class="btn-glow">Send Message</button>
+    <p id="formMsg"></p>
+  </form>
+</section>
+
+<footer>
+  <p>© 2026 InternFinder. Built for students, by students.</p>
+</footer>
+
+<script>
+// sample database (acts as backend data)
+const internships = [
+  { role: "Python Developer Intern", company: "Zoho Corporation", place: "Chennai", state: "Tamil Nadu", region: "local", type: "Paid", skills: "Python, Django" },
+  { role: "Web Developer Intern", company: "TCS", place: "Chennai", state: "Tamil Nadu", region: "local", type: "Paid", skills: "HTML, CSS, JavaScript" },
+  { role: "Data Analyst Intern", company: "Freshworks", place: "Chennai", state: "Tamil Nadu", region: "local", type: "Paid", skills: "Python, SQL, Excel" },
+  { role: "UI/UX Intern", company: "Chargebee", place: "Chennai", state: "Tamil Nadu", region: "local", type: "Unpaid", skills: "Figma, CSS" },
+  { role: "Java Intern", company: "Infosys", place: "Chennai", state: "Tamil Nadu", region: "local", type: "Paid", skills: "Java, Spring" },
+  { role: "Machine Learning Intern", company: "Flipkart", place: "Bengaluru", state: "Karnataka", region: "other", type: "Paid", skills: "Python, ML, TensorFlow" },
+  { role: "Frontend Intern", company: "Google", place: "Hyderabad", state: "Telangana", region: "other", type: "Paid", skills: "JavaScript, React" },
+  { role: "Backend Intern", company: "Amazon", place: "Hyderabad", state: "Telangana", region: "other", type: "Paid", skills: "Node.js, Java" },
+  { role: "Cloud Intern", company: "Microsoft", place: "Hyderabad", state: "Telangana", region: "other", type: "Paid", skills: "Azure, Python" },
+  { role: "Full Stack Intern", company: "Swiggy", place: "Bengaluru", state: "Karnataka", region: "other", type: "Unpaid", skills: "JavaScript, Node.js, MongoDB" },
+  { role: "Android Intern", company: "Paytm", place: "Noida", state: "Uttar Pradesh", region: "other", type: "Paid", skills: "Java, Kotlin" },
+  { role: "Testing Intern", company: "Wipro", place: "Chennai", state: "Tamil Nadu", region: "local", type: "Unpaid", skills: "Selenium, Java" }
+];
+
+const companies = [
+  { name: "Zoho Corporation", desc: "Software giant from Chennai hiring Python, Java and support interns year-round.", icon: "🚀" },
+  { name: "TCS", desc: "India's largest IT services company with national internship programs.", icon: "🏢" },
+  { name: "Freshworks", desc: "SaaS company offering data, product and engineering internships.", icon: "💼" },
+  { name: "Flipkart", desc: "E-commerce leader with ML, web and supply-chain internships.", icon: "🛒" }
+];
+
+const colleges = [
+  { name: "IIT Madras", desc: "Research internships via summer fellowship programs in Chennai.", icon: "🎓" },
+  { name: "Anna University", desc: "Inplant training and internship tie-ups with local industries.", icon: "📚" },
+  { name: "VIT Vellore", desc: "Semester internship programs with companies across India.", icon: "🏫" },
+  { name: "SRM University", desc: "On-campus recruitment drives and internship cells.", icon: "🏛️" }
+];
+
+const resultsDiv = document.getElementById('results');
+const searchInput = document.getElementById('searchInput');
+const locationFilter = document.getElementById('locationFilter');
+const typeFilter = document.getElementById('typeFilter');
+
+function renderResults(list) {
+  resultsDiv.innerHTML = '';
+  if (list.length === 0) {
+    resultsDiv.innerHTML = '<p class="no-results">No internships found. Try a different search.</p>';
+    return;
+  }
+  list.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'result-card';
+    card.innerHTML =
+      '<h3>' + item.role + '</h3>' +
+      '<p class="meta">' + item.company + ' • ' + item.place + ', ' + item.state + '</p>' +
+      '<span class="badge ' + (item.type === 'Paid' ? 'paid' : 'unpaid') + '">' + item.type + '</span>' +
+      '<span class="badge loc">' + item.skills + '</span>';
+    resultsDiv.appendChild(card);
+  });
+}
+
+function filterData() {
+  const q = searchInput.value.toLowerCase();
+  const loc = locationFilter.value;
+  const typ = typeFilter.value;
+  const filtered = internships.filter(item => {
+    const matchQ = (item.role + item.company + item.skills + item.place).toLowerCase().includes(q);
+    const matchLoc = loc === 'all' || item.region === loc;
+    const matchTyp = typ === 'all' || item.type === typ;
+    return matchQ && matchLoc && matchTyp;
+  });
+  renderResults(filtered);
+}
+
+searchInput.addEventListener('input', filterData);
+locationFilter.addEventListener('change', filterData);
+typeFilter.addEventListener('change', filterData);
+renderResults(internships);
+
+// company & college cards
+function renderCards(data, gridId) {
+  const grid = document.getElementById(gridId);
+  data.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'info-card';
+    card.innerHTML = '<div class="icon">' + item.icon + '</div><h3>' + item.name + '</h3><p>' + item.desc + '</p>';
+    grid.appendChild(card);
+  });
+}
+renderCards(companies, 'companyGrid');
+renderCards(colleges, 'collegeGrid');
+
+// animated counters
+const counters = document.querySelectorAll('.counter');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = +el.dataset.target;
+      let count = 0;
+      const step = Math.max(1, Math.floor(target / 80));
+      const tick = setInterval(() => {
+        count += step;
+        if (count >= target) { count = target; clearInterval(tick); }
+        el.textContent = count + '+';
+      }, 25);
+      observer.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+counters.forEach(c => observer.observe(c));
+
+// contact form
+function showMsg() {
+  document.getElementById('formMsg').textContent = 'Message sent! We will get back to you soon.';
+}
+
+</script>
+</body>
+</html>
